@@ -1,0 +1,31 @@
+{
+  "version": 2,
+  "dgSpecHash": "Q6OZneeXMD0=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\kanna\\OneDrive\\Desktop\\Learn\\Automation\\practiceautomation.com\\practicetestautomation\\PlaywrightTests.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\kanna\\.nuget\\packages\\microsoft.applicationinsights\\2.23.0\\microsoft.applicationinsights.2.23.0.nupkg.sha512",
+    "C:\\Users\\kanna\\.nuget\\packages\\microsoft.bcl.asyncinterfaces\\6.0.0\\microsoft.bcl.asyncinterfaces.6.0.0.nupkg.sha512",
+    "C:\\Users\\kanna\\.nuget\\packages\\microsoft.codecoverage\\18.10.1\\microsoft.codecoverage.18.10.1.nupkg.sha512",
+    "C:\\Users\\kanna\\.nuget\\packages\\microsoft.diasymreader\\2.2.10\\microsoft.diasymreader.2.2.10.nupkg.sha512",
+    "C:\\Users\\kanna\\.nuget\\packages\\microsoft.extensions.dependencymodel\\10.0.10\\microsoft.extensions.dependencymodel.10.0.10.nupkg.sha512",
+    "C:\\Users\\kanna\\.nuget\\packages\\microsoft.net.test.sdk\\18.10.1\\microsoft.net.test.sdk.18.10.1.nupkg.sha512",
+    "C:\\Users\\kanna\\.nuget\\packages\\microsoft.playwright\\1.66.0\\microsoft.playwright.1.66.0.nupkg.sha512",
+    "C:\\Users\\kanna\\.nuget\\packages\\microsoft.playwright.mstest\\1.66.0\\microsoft.playwright.mstest.1.66.0.nupkg.sha512",
+    "C:\\Users\\kanna\\.nuget\\packages\\microsoft.playwright.testadapter\\1.66.0\\microsoft.playwright.testadapter.1.66.0.nupkg.sha512",
+    "C:\\Users\\kanna\\.nuget\\packages\\microsoft.testing.extensions.codecoverage\\18.12.0\\microsoft.testing.extensions.codecoverage.18.12.0.nupkg.sha512",
+    "C:\\Users\\kanna\\.nuget\\packages\\microsoft.testing.extensions.telemetry\\2.5.2\\microsoft.testing.extensions.telemetry.2.5.2.nupkg.sha512",
+    "C:\\Users\\kanna\\.nuget\\packages\\microsoft.testing.extensions.trxreport\\2.5.2\\microsoft.testing.extensions.trxreport.2.5.2.nupkg.sha512",
+    "C:\\Users\\kanna\\.nuget\\packages\\microsoft.testing.extensions.trxreport.abstractions\\2.5.2\\microsoft.testing.extensions.trxreport.abstractions.2.5.2.nupkg.sha512",
+    "C:\\Users\\kanna\\.nuget\\packages\\microsoft.testing.platform\\2.5.2\\microsoft.testing.platform.2.5.2.nupkg.sha512",
+    "C:\\Users\\kanna\\.nuget\\packages\\microsoft.testing.platform.msbuild\\2.5.2\\microsoft.testing.platform.msbuild.2.5.2.nupkg.sha512",
+    "C:\\Users\\kanna\\.nuget\\packages\\microsoft.testplatform.objectmodel\\18.10.1\\microsoft.testplatform.objectmodel.18.10.1.nupkg.sha512",
+    "C:\\Users\\kanna\\.nuget\\packages\\microsoft.testplatform.testhost\\18.10.1\\microsoft.testplatform.testhost.18.10.1.nupkg.sha512",
+    "C:\\Users\\kanna\\.nuget\\packages\\mono.cecil\\0.11.6\\mono.cecil.0.11.6.nupkg.sha512",
+    "C:\\Users\\kanna\\.nuget\\packages\\mstest\\4.5.2\\mstest.4.5.2.nupkg.sha512",
+    "C:\\Users\\kanna\\.nuget\\packages\\mstest.analyzers\\4.5.2\\mstest.analyzers.4.5.2.nupkg.sha512",
+    "C:\\Users\\kanna\\.nuget\\packages\\mstest.testadapter\\4.5.2\\mstest.testadapter.4.5.2.nupkg.sha512",
+    "C:\\Users\\kanna\\.nuget\\packages\\mstest.testframework\\4.5.2\\mstest.testframework.4.5.2.nupkg.sha512"
+  ],
+  "logs": []
+}
