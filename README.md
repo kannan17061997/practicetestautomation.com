@@ -1,25 +1,31 @@
-# practicetestautomation.com
-Project for practicing automation and building CI/CD pipeline
+# Practice Test Automation
 
-## Run the Playwright browser helper
+A reusable Playwright automation framework using .NET and MSTest, with Page Objects and tests for [Practice Test Automation](https://practicetestautomation.com/).
 
-Install the .NET 10 SDK and PowerShell (`pwsh`), then build the project and
-install Playwright's Chromium browser:
+## Requirements
 
-```sh
-dotnet build src/BrowserHelper.csproj
-pwsh src/bin/Debug/net10.0/playwright.ps1 install chromium
-```
+- .NET 11 SDK
+- PowerShell (`pwsh`) for installing Playwright browsers
 
-Launch Chromium headlessly and open the practice site:
+## Setup
+
+Restore the project and install Chromium and its operating-system dependencies:
 
 ```sh
-dotnet run --project src/BrowserHelper.csproj
+dotnet restore
+pwsh bin/Debug/net11.0/playwright.ps1 install --with-deps chromium
 ```
 
-Pass a URL to open a different page. Add `--headed` to show the browser; it
-stays open until you press Enter:
+## Run the tests
 
 ```sh
-dotnet run --project src/BrowserHelper.csproj -- --headed https://example.com
+dotnet test
 ```
+
+Set `PLAYWRIGHT_BASE_URL` to run the suite against another environment:
+
+```sh
+PLAYWRIGHT_BASE_URL=https://staging.example.com/ dotnet test
+```
+
+The test suite uses isolated browser contexts and runs headlessly by default. `Framework/Pages` contains page objects, `Framework/TestSettings.cs` validates environment configuration, and `Tests` contains the MSTest scenarios. Add new pages and tests in those locations.

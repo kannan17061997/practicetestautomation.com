@@ -1,11 +1,11 @@
-name: Python CI
+name: Playwright tests
 
 on:
   workflow_dispatch:
-
   push:
     branches:
       - main
+  pull_request:
 
 jobs:
   test:
@@ -14,10 +14,26 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-dotnet@v4
         with:
-          python-version: "3.11"
+          dotnet-version: "11.0.x"
 
-      - run: pip install -r requirements.txt
+      - name: Restore
+        run: dotnet restore
 
-      - run: pytest
+      - name: Build
+        run: dotnet build --no-restore
+
+      - name: Install Playwright browsers
+        run: pwsh bin/Debug/net11.0/playwright.ps1 install --with-deps chromium
+
+      - name: Run tests
+        run: dotnet test --no-build --no-restore --logger "trx;LogFileName=playwright-tests.trx" --results-directory TestResults
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-test-results
+          path: TestResults
+          if-no-files-found: ignore
