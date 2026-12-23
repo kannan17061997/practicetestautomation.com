@@ -46,9 +46,17 @@
           "framework": "net11.0",
           "targetAlias": "net11.0",
           "dependencies": {
-            "MSTest": {
+            "MSTest.TestAdapter": {
               "target": "Package",
-              "version": "[4.5.2, )"
+              "version": "[2.2.7, )"
+            },
+            "MSTest.TestFramework": {
+              "target": "Package",
+              "version": "[2.2.7, )"
+            },
+            "Microsoft.NET.Test.Sdk": {
+              "target": "Package",
+              "version": "[17.8.0, )"
             },
             "Microsoft.Playwright.MSTest": {
               "target": "Package",
