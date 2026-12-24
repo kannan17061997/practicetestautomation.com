@@ -4,11 +4,11 @@ using static Microsoft.Playwright.Assertions;
 [TestClass]
 public class Logintesting : BrowserLaunch
 {   
+    private Loginpage CurrentPage => new Loginpage(Page);
+    private CommonActions Actions => new CommonActions(Page);
     [TestMethod]
-    public async Task correctusernamepassword()
+    public async Task Correctusernamepassword()
     {
-        var CurrentPage = new Loginpage(Page);
-        var actions = new CommonActions(Page);
         //launch browser
         //go to login
         //navigate to url - LoginHomepage
@@ -18,18 +18,56 @@ public class Logintesting : BrowserLaunch
         //call action method to enter password
         await CurrentPage.Loginpassword.FillAsync("Password123");
         //call action method to click submit button 
-        await actions.ClickButton("submit");
+        await Actions.ClickButton("submit");
+        //Assertion
+        await Actions.VerifyTextOnPage("success","Logged In Successfully");
     }
-    public async Task correctusernamewrongpassword()
+    [TestMethod]
+    public async Task Correctusernamewrongpassword()
     {
-        
+        //launch browser
+        //go to login
+        //navigate to url - LoginHomepage
+        await Page.GotoAsync(PageUrls.LoginHomepage);
+        //call action method to enter username
+        await CurrentPage.Loginusername.FillAsync("incorrectUser");
+        //call action method to enter password
+        await CurrentPage.Loginpassword.FillAsync("Password123");
+        //call action method to click submit button 
+        await Actions.ClickButton("submit");
+        //Assertion
+        await Actions.VerifyTextOnPage("error","Your username is invalid!");   
     }
-    public async Task wrongusernamecorrectpassword()
+    [TestMethod]
+    public async Task Wrongusernamecorrectpassword()
     {
-        
+        //launch browser
+        //go to login
+        //navigate to url - LoginHomepage
+        await Page.GotoAsync(PageUrls.LoginHomepage);
+        //call action method to enter username
+        await CurrentPage.Loginusername.FillAsync("student");
+        //call action method to enter password
+        await CurrentPage.Loginpassword.FillAsync("incorrectPassword");
+        //call action method to click submit button 
+        await Actions.ClickButton("submit");
+        //Assertion
+        await Actions.VerifyTextOnPage("error","Your password is invalid!");  
     }
-    public async Task wrongusernamewrongpassword()
+    [TestMethod]
+    public async Task Wrongusernamewrongpassword()
     {
-        
+        //launch browser
+        //go to login
+        //navigate to url - LoginHomepage
+        await Page.GotoAsync(PageUrls.LoginHomepage);
+        //call action method to enter username
+        await CurrentPage.Loginusername.FillAsync("incorrectUser");
+        //call action method to enter password
+        await CurrentPage.Loginpassword.FillAsync("incorrectPassword");
+        //call action method to click submit button 
+        await Actions.ClickButton("submit");
+        //Assertion
+        await Actions.VerifyTextOnPage("error","Your username is invalid!"); 
     }
 }

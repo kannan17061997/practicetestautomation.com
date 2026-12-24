@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Test Automation Report</title>
+  <style>
+    body { font-family: Arial, sans-serif; color: #1f2937; background: #f3f4f6; margin: 0; }
+    main { max-width: 1200px; margin: 32px auto; padding: 0 20px; }
+    h1 { margin-bottom: 4px; }
+    .meta { color: #6b7280; margin-bottom: 24px; }
+    .cards { display: grid; grid-template-columns: repeat(4, minmax(120px, 1fr)); gap: 12px; margin-bottom: 24px; }
+    .card { background: white; border-radius: 8px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+    .card strong { display: block; font-size: 28px; }
+    .passed strong { color: #15803d; }
+    .failed strong { color: #b91c1c; }
+    .skipped strong { color: #a16207; }
+    table { width: 100%; border-collapse: collapse; background: white; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+    th, td { border-bottom: 1px solid #e5e7eb; padding: 12px; text-align: left; vertical-align: top; }
+    th { background: #111827; color: white; }
+    .status { border-radius: 999px; padding: 4px 8px; font-weight: bold; }
+    .status.passed { background: #dcfce7; color: #166534; }
+    .status.failed { background: #fee2e2; color: #991b1b; }
+    .status:not(.passed):not(.failed) { background: #fef3c7; color: #92400e; }
+    .details pre { white-space: pre-wrap; margin: 8px 0 0; color: #4b5563; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Test Automation Report</h1>
+    <div class="meta">Source: test-results.trx | Generated: 2026-12-24 11:01:28</div>
+    <div class="cards">
+      <div class="card"><strong>5</strong>Total</div>
+      <div class="card passed"><strong>5</strong>Passed</div>
+      <div class="card failed"><strong>0</strong>Failed</div>
+      <div class="card skipped"><strong>0</strong>Skipped</div>
+    </div>
+    <table>
+      <thead><tr><th>Test</th><th>Outcome</th><th>Duration</th><th>Details</th></tr></thead>
+      <tbody>
+<tr>
+<td>Wrongusernamewrongpassword</td>
+<td><span class="status passed">Passed</span></td>
+<td>0:00:12.6856585</td>
+<td></td>
+</tr>
+<tr>
+<td>Correctusernamewrongpassword</td>
+<td><span class="status passed">Passed</span></td>
+<td>0:00:12.685681</td>
+<td></td>
+</tr>
+<tr>
+<td>TestMethod1</td>
+<td><span class="status passed">Passed</span></td>
+<td>0:00:00.0038242</td>
+<td></td>
+</tr>
+<tr>
+<td>Wrongusernamecorrectpassword</td>
+<td><span class="status passed">Passed</span></td>
+<td>0:00:12.6830956</td>
+<td></td>
+</tr>
+<tr>
+<td>Correctusernamepassword</td>
+<td><span class="status passed">Passed</span></td>
+<td>0:00:13.9184413</td>
+<td></td>
+</tr>
+
+      </tbody>
+    </table>
+  </main>
+</body>
+</html>
