@@ -33,7 +33,7 @@ Run the test suite and generate an Allure dashboard using the Windows batch file
 run-tests.bat
 ```
 
-The batch file runs `dotnet clean`, `dotnet build`, `dotnet test`, and then generates a single-file Allure report. It clears previous Allure results first and creates:
+The batch file runs `dotnet build`, `dotnet test`, and then generates a single-file Allure report. It clears previous Allure results first and creates:
 
 - `allure-results/` - Allure test results and failure screenshot attachments
 - `Reports/allure-report/` - generated HTML dashboard
@@ -42,6 +42,9 @@ The batch file runs `dotnet clean`, `dotnet build`, `dotnet test`, and then gene
 Open the generated dashboard by double-clicking `Reports/allure-report/index.html` in File Explorer. The single-file report embeds the dashboard data, so it does not need to be served over HTTP.
 
 Failed browser tests capture a full-page screenshot and attach it to the test in Allure.
+Each login scenario also reports its navigation, form entry, submit, and verification steps with individual statuses and failure details.
+
+The GitHub Actions workflow runs on pushes to `main` and can also be started manually. It builds and tests the project, generates the Allure report, and uploads the report and MSTest TRX file as a downloadable artifact retained for 14 days. Find it under the workflow run's **Artifacts** section; it is not published as a website.
 
 ## Framework structure
 
@@ -71,4 +74,5 @@ Failed browser tests capture a full-page screenshot and attach it to the test in
 - Test reports - Done
 - Capture screenshots for failures and show with the test report output - Done
 - Clearing old test results before starting next run
-- CI/CD pipeline
+- Report per-step execution details - Done
+- CI/CD pipeline - Done
