@@ -32,7 +32,7 @@ jobs:
       - name: Install Playwright Chromium and dependencies
         id: install-playwright
         if: always() && steps.build.outcome == 'success'
-        run: bash bin/Release/net11.0/playwright.sh install --with-deps chromium
+        run: pwsh bin/Release/net11.0/playwright.ps1 install --with-deps chromium
 
       - name: Run tests
         id: test
