@@ -62,7 +62,7 @@ public class Logintesting : BrowserLaunch
         //navigate to url - LoginHomepage
         await RunStepAsync("Navigate to login page", () => Page.GotoAsync(PageUrls.LoginHomepage));
         //call action method to enter username
-        await RunStepAsync("Enter username", () => CurrentPage.Loginusername.FillAsync("student"));
+        await RunStepAsync("Enter username", () => CurrentPage.Loginusername.FillAsync("incorrectusername"));
         //call action method to enter password
         await RunStepAsync("Enter password", () => CurrentPage.Loginpassword.FillAsync("incorrectPassword"));
         //call action method to click submit button 

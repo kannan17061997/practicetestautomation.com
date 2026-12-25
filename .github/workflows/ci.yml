@@ -23,7 +23,7 @@ jobs:
           dotnet-version: 11.0.x
 
       - name: Clean previous outputs
-        run: rm -rf allure-results Reports/allure-report TestResults
+        run: rm -rf allure-results Reports/allure-report TestResults artifact
 
       - name: Build
         id: build
@@ -69,14 +69,18 @@ jobs:
           fi
           allure generate allure-results --clean --single-file --output Reports/allure-report
 
-      - name: Upload report and test results
+      - name: Stage single-file Allure report
+        if: always() && steps.report.outcome == 'success'
+        run: |
+          mkdir -p artifact/Reports/allure-report
+          cp Reports/allure-report/index.html artifact/Reports/allure-report/index.html
+
+      - name: Upload Allure report
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: allure-report-${{ github.run_number }}-${{ github.run_attempt }}
-          path: |
-            Reports/allure-report/
-            TestResults/
+          path: artifact/
           if-no-files-found: warn
           retention-days: 14
 
