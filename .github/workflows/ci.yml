@@ -1,23 +1,102 @@
-name: Python CI
+name: .NET CI and Allure Report
 
 on:
   workflow_dispatch:
-
   push:
     branches:
       - main
 
+permissions:
+  contents: read
+
 jobs:
-  test:
+  test-and-report:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - name: Check out repository
+        uses: actions/checkout@v4
 
-      - uses: actions/setup-python@v5
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
         with:
-          python-version: "3.11"
+          dotnet-version: 11.0.x
 
-      - run: pip install -r requirements.txt
+      - name: Clean previous outputs
+        run: rm -rf allure-results Reports/allure-report TestResults
 
-      - run: pytest
+      - name: Build
+        id: build
+        run: dotnet build --configuration Release
+
+      - name: Install Playwright Chromium and dependencies
+        id: install-playwright
+        if: always() && steps.build.outcome == 'success'
+        run: bash bin/Release/net11.0/playwright.sh install --with-deps chromium
+
+      - name: Run tests
+        id: test
+        if: always() && steps.install-playwright.outcome == 'success'
+        continue-on-error: true
+        env:
+          ALLURE_RESULTS_DIRECTORY: ${{ github.workspace }}/allure-results
+        run: xvfb-run --auto-servernum dotnet test --no-build --configuration Release --results-directory TestResults --logger "trx;LogFileName=test-results.trx"
+
+      - name: Set up Java for Allure
+        id: setup-java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Set up Node.js for Allure Commandline
+        id: setup-node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install Allure Commandline
+        id: install-allure
+        run: npm install --global allure-commandline@2.34.1
+
+      - name: Generate Allure report
+        id: report
+        if: always() && steps.build.outcome == 'success'
+        run: |
+          if ! find allure-results -maxdepth 1 -name '*-result.json' -print -quit | grep -q .; then
+            echo "No Allure test results were generated."
+            exit 1
+          fi
+          allure generate allure-results --clean --single-file --output Reports/allure-report
+
+      - name: Upload report and test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-report-${{ github.run_number }}-${{ github.run_attempt }}
+          path: |
+            Reports/allure-report/
+            TestResults/
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Fail workflow if build, tests, or report failed
+        if: always()
+        env:
+          BUILD_OUTCOME: ${{ steps.build.outcome }}
+          PLAYWRIGHT_OUTCOME: ${{ steps.install-playwright.outcome }}
+          TEST_OUTCOME: ${{ steps.test.outcome }}
+          JAVA_OUTCOME: ${{ steps.setup-java.outcome }}
+          NODE_OUTCOME: ${{ steps.setup-node.outcome }}
+          ALLURE_OUTCOME: ${{ steps.install-allure.outcome }}
+          REPORT_OUTCOME: ${{ steps.report.outcome }}
+        run: |
+          if [ "$BUILD_OUTCOME" != "success" ] || \
+             [ "$PLAYWRIGHT_OUTCOME" != "success" ] || \
+             [ "$TEST_OUTCOME" != "success" ] || \
+             [ "$JAVA_OUTCOME" != "success" ] || \
+             [ "$NODE_OUTCOME" != "success" ] || \
+             [ "$ALLURE_OUTCOME" != "success" ] || \
+             [ "$REPORT_OUTCOME" != "success" ]; then
+            exit 1
+          fi

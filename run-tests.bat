@@ -13,10 +13,6 @@ if errorlevel 1 (
     exit /b 1
 )
 
-echo Cleaning project...
-dotnet clean
-if errorlevel 1 exit /b 1
-
 echo Building project...
 dotnet build
 if errorlevel 1 exit /b 1

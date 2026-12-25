@@ -19,13 +19,14 @@ public class CommonActions
     }
     public async Task VerifyTextOnPage(string id,string text)
     {
-        try
-        {
-            await Expect(_page.GetByText(text)).ToBeVisibleAsync();    
-        }
-        catch
-        {
-            await Expect(_page.Locator("#"+id)).ToHaveTextAsync(text);    
-        }
+       if (id == "success")
+    {
+        await Expect(_page.GetByRole(AriaRole.Heading, new() { Name = text }))
+            .ToBeVisibleAsync();
+    }
+    else
+    {
+        await Expect(_page.Locator("#" + id)).ToHaveTextAsync(text);
+    }
     }
 }

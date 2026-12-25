@@ -27,8 +27,40 @@ public abstract class BrowserLaunch : PageTest
     // }
 
     private long _testStartedAt;
+    private readonly List<AllureStepResult> _steps = new();
 
     public override TestContext TestContext { get; set; } = null!;
+
+    protected async Task RunStepAsync(string name, Func<Task> action)
+    {
+        var step = new AllureStepResult
+        {
+            name = name,
+            status = "passed",
+            stage = "finished",
+            start = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()
+        };
+        _steps.Add(step);
+
+        try
+        {
+            await action();
+        }
+        catch (Exception exception)
+        {
+            step.status = "failed";
+            step.statusDetails = new
+            {
+                message = exception.Message,
+                trace = exception.ToString()
+            };
+            throw;
+        }
+        finally
+        {
+            step.stop = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+        }
+    }
 
     [TestInitialize]
     public void StartAllureTest()
@@ -92,13 +124,26 @@ public abstract class BrowserLaunch : PageTest
                 new { name = "language", value = "C#" },
                 new { name = "host", value = Environment.MachineName }
             },
-            attachments
+            attachments,
+            steps = _steps
         };
 
         var resultJson = JsonSerializer.Serialize(result);
         await File.WriteAllTextAsync(
             Path.Combine(resultsDirectory, $"{resultId}-result.json"),
             resultJson);
+    }
+
+    private sealed class AllureStepResult
+    {
+        public string name { get; set; } = string.Empty;
+        public string status { get; set; } = string.Empty;
+        public string stage { get; set; } = string.Empty;
+        public long start { get; set; }
+        public long stop { get; set; }
+        public object? statusDetails { get; set; }
+        public IReadOnlyList<AllureStepResult> steps { get; } = Array.Empty<AllureStepResult>();
+        public IReadOnlyList<object> attachments { get; } = Array.Empty<object>();
     }
 
     public override Task<BrowserTypeLaunchOptions?> LaunchOptionsAsync()
