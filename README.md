@@ -44,7 +44,7 @@ Open the generated dashboard by double-clicking `Reports/allure-report/index.htm
 Failed browser tests capture a full-page screenshot and attach it to the test in Allure.
 Each login scenario also reports its navigation, form entry, submit, and verification steps with individual statuses and failure details.
 
-The GitHub Actions workflow runs on pushes to `main` and can also be started manually. It builds and tests the project, generates the Allure report, and uploads the report and MSTest TRX file as a downloadable artifact retained for 14 days. Find it under the workflow run's **Artifacts** section; it is not published as a website.
+The GitHub Actions workflow runs on pushes to `main` and can also be started manually. It builds and tests the project, generates the single-file Allure report, and uploads only `Reports/allure-report/index.html` as a downloadable artifact retained for 14 days. Find it under the workflow run's **Artifacts** section; it is not published as a website.
 
 ## Framework structure
 
